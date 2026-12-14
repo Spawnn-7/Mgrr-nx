@@ -45,6 +45,9 @@ class StfsContainerDevice : public Device {
   void Dump(string::StringBuffer* string_buffer) override;
   Entry* ResolvePath(const std::string_view path) override;
 
+  // rr6-nx: read `length` bytes of the package at `offset` of its host file `file`.
+  size_t ReadAt(size_t file, uint64_t offset, void* out, size_t length);
+
   const std::string& name() const override { return name_; }
   uint32_t attributes() const override { return 0; }
   uint32_t component_name_max_length() const override { return 40; }

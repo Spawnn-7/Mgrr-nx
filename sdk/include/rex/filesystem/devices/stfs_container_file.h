@@ -12,6 +12,7 @@
 #pragma once
 
 #include <span>
+#include <vector>
 
 #include <rex/filesystem/file.h>
 
@@ -34,7 +35,14 @@ class StfsContainerFile : public File {
   X_STATUS SetLength(size_t /*length*/) override { return X_STATUS_ACCESS_DENIED; }
 
  private:
+  // rr6-nx (DLC read in place): read 'length' bytes from 'byte_offset' run by run, using cursor.
+  size_t ReadRuns(uint8_t* out, size_t byte_offset, size_t length);
+
   StfsContainerEntry* entry_;
+  size_t cursor_index_ = 0;
+  size_t cursor_offset_ = 0;
+  std::vector<uint8_t> read_ahead_;
+  size_t read_ahead_offset_ = 0;
 };
 
 }  // namespace rex::filesystem

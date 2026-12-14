@@ -168,6 +168,15 @@ StfsContainerDevice::Error StfsContainerDevice::OpenFiles() {
   return Error::kSuccess;
 }
 
+size_t StfsContainerDevice::ReadAt(size_t file, uint64_t offset, void* out, size_t length) {
+  auto it = files_.find(file);
+  if (it == files_.end()) {
+    return 0;
+  }
+  rex::filesystem::Seek(it->second, int64_t(offset), SEEK_SET);
+  return fread(out, 1, length, it->second);
+}
+
 void StfsContainerDevice::CloseFiles() {
   for (auto& file : files_) {
     fclose(file.second);
@@ -609,6 +618,11 @@ StfsContainerDevice::Error StfsContainerDevice::ReadSTFS() {
           entry->block_list_.push_back({0, offset, block_size});
           remaining_size -= block_size;
           auto block_hash = GetBlockHash(block_index);
+          // Port 505 (dmc_devil-nx v1.0.1): damaged chain without hash entry ends the file's list.
+          if (!block_hash) {
+            REXFS_ERROR("ReadSTFS: no block hash for file block 0x{:X}: its chain ends here", block_index);
+            break;
+          }
           block_index = block_hash->level0_next_block();
         }
 
@@ -637,6 +651,10 @@ StfsContainerDevice::Error StfsContainerDevice::ReadSTFS() {
     }
 
     auto block_hash = GetBlockHash(table_block_index);
+    if (!block_hash) {  // port 505: directory table chain ends at missing hash entry
+      REXFS_ERROR("ReadSTFS: no block hash for directory table block 0x{:X}: the table ends here", table_block_index);
+      break;
+    }
     table_block_index = block_hash->level0_next_block();
     if (table_block_index == kEndOfChain) {
       break;

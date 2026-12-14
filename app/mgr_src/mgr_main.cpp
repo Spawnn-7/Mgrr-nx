@@ -43,6 +43,7 @@ extern "C" void RexSwitchInputSetMenuBlocked(bool blocked);
 #endif
 
 #include "mgr_missing_functions.h"
+#include "mgr_dlc_install.h"
 
 #if defined(MGR_NATIVE_RENDERER) || defined(MGR_RENUT_RENDERER)
 #include "cpu/sa2_enhancements.h"
@@ -772,6 +773,7 @@ class MgrApp : public rex::ReXApp {
   void OnPostSetup() override {
     if (auto* rt = runtime()) {
       mgr::RegisterMissingFunctions(rt->function_dispatcher());
+      mgr::dlc::InstallPackages(rt);
     }
 #if defined(MGR_NATIVE_RENDERER) || defined(MGR_RENUT_RENDERER)
     sa2::enh::StartReport();

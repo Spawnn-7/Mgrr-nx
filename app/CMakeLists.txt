@@ -40,6 +40,8 @@ set(MGR_SOURCES
     mgr_src/mgr_main.cpp
     # Guest functions the code generator missed, registered at startup (the Sundowner crash, 2026-10-23).
     mgr_src/mgr_missing_functions.cpp
+    # In-place Xbox 360 STFS DLC registration and header writer.
+    mgr_src/mgr_dlc_install.cpp
     # Stage 4, milestone 2: the shader container dump (--mgr_dump_shaders=true) on CreateVertexShader / CreatePixelShader.
     mgr_src/mgr_shader_dump.cpp
     src/sa2_pgo.cpp
@@ -273,7 +275,7 @@ if(REXGLUE_PLATFORM_SWITCH)
     set_property(SOURCE "${CMAKE_CURRENT_SOURCE_DIR}/generated/default/sa2_register.cpp"
         APPEND PROPERTY COMPILE_OPTIONS -O0)
     set_source_files_properties(generated/default/sa2_register.cpp PROPERTIES SKIP_PRECOMPILE_HEADERS ON)
-    rexglue_switch_add_nro(sa2 NAME "Mgrr-nx" AUTHOR "Mgrr-nx" VERSION "0.4"
+    rexglue_switch_add_nro(sa2 NAME "Mgrr-nx" AUTHOR "Mgrr-nx" VERSION "0.9"
         ICON "${CMAKE_CURRENT_SOURCE_DIR}/icon_mgr.jpg")
 endif()
 
