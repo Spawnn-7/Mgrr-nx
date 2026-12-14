@@ -13,6 +13,7 @@
 #include <rex/filesystem/devices/stfs_container_entry.h>
 
 #include <algorithm>
+#include <atomic>
 #include <queue>
 #include <vector>
 
@@ -194,8 +195,12 @@ Entry* StfsContainerDevice::ResolvePath(const std::string_view path) {
   // The filesystem will have stripped our prefix off already, so the path will
   // be in the form:
   // some\PATH.foo
-  REXFS_DEBUG("StfsContainerDevice::ResolvePath({})", path);
-  return root_entry_->ResolvePath(path);
+  auto* entry = root_entry_->ResolvePath(path);
+  static std::atomic<uint32_t> logged{0};
+  if (logged.fetch_add(1, std::memory_order_relaxed) < 64) {
+    REXFS_INFO("[stfs] {} ResolvePath('{}') -> {}", name_, path, entry ? "FOUND" : "NOT FOUND");
+  }
+  return entry;
 }
 
 StfsContainerDevice::Error StfsContainerDevice::ReadHeaderAndVerify(FILE* header_file) {

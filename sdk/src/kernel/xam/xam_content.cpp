@@ -116,7 +116,9 @@ u32 XamContentCreateEnumerator_entry(u32 user_index, u32 device_id, u32 content_
     // TODO(gibbed): disc drive content
   }
 
-  REXKRNL_DEBUG("XamContentCreateEnumerator: added {} items to enumerator", e->item_count());
+  REXKRNL_INFO("[dlc] XamContentCreateEnumerator(user={}, dev={}, type={:08X}, flags={:X}): {} item(s)",
+               uint32_t(user_index), uint32_t(device_id), uint32_t(content_type),
+               uint32_t(content_flags), e->item_count());
 
   *handle_out = e->handle();
   return X_ERROR_SUCCESS;
