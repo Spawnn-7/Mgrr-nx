@@ -176,6 +176,65 @@ DEFINE_REX_FUNC(sub_82CF2090) {
   REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
 }
 
+// Jetstream post-cutscene crash (mgr_038.log) + remaining 11 0x82/0x83 TU4 vtable gap functions:
+DEFINE_REX_FUNC(sub_8292BAD0) {
+  REX_FUNC_PROLOGUE();
+  REX_CALL_INDIRECT_FUNC(0x8292B8F0u);
+}
+
+DEFINE_REX_FUNC(sub_8306E260) {
+  REX_FUNC_PROLOGUE();
+  const u32 r10 = REX_LOAD_D_U32(ctx.r3.u32, 0);
+  ctx.r4.s64 = 0;
+  const u32 r11 = REX_LOAD_D_U32(ctx.r3.u32, 1200);
+  const u32 r9 = r11 & ~1u;
+  const u32 r8 = REX_LOAD_D_U32(r10, 200);
+  REX_STORE_D_U32(ctx.r3.u32, 1200, r9);
+  ctx.ctr.u64 = r8;
+  REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
+}
+
+DEFINE_REX_FUNC(sub_83072720) {
+  REX_FUNC_PROLOGUE();
+  const u32 r10 = REX_LOAD_D_U32(ctx.r3.u32, 0);
+  ctx.r4.s64 = 1;
+  const u32 r11 = REX_LOAD_D_U32(ctx.r3.u32, 1200);
+  const u32 r9 = r11 | 1u;
+  const u32 r8 = REX_LOAD_D_U32(r10, 200);
+  REX_STORE_D_U32(ctx.r3.u32, 1200, r9);
+  ctx.ctr.u64 = r8;
+  REX_CALL_INDIRECT_FUNC(ctx.ctr.u32);
+}
+
+DEFINE_REX_FUNC(sub_83086008) {
+  REX_FUNC_PROLOGUE();
+}
+
+DEFINE_REX_FUNC(sub_830C21A8) {
+  REX_FUNC_PROLOGUE();
+  ctx.r3.s64 = 0;
+}
+
+DEFINE_REX_FUNC(sub_830CE688) {
+  REX_FUNC_PROLOGUE();
+  REX_CALL_INDIRECT_FUNC(0x8307C710u);
+}
+
+DEFINE_REX_FUNC(sub_8311AB00) {
+  REX_FUNC_PROLOGUE();
+  u32 r11 = REX_LOAD_D_U32(ctx.r3.u32, 1400);
+  r11 = REX_LOAD_D_U32(r11, 304);
+  if (r11 == 0) {
+    return;
+  }
+  const u32 r10 = REX_LOAD_D_U32(r11, 0);
+  if (r10 == 0) {
+    return;
+  }
+  r11 = REX_LOAD_D_U32(r11, 4);
+  REX_STORE_D_U32(ctx.r3.u32, 1168, r11);
+}
+
 namespace mgr {
 
 void RegisterMissingFunctions(rex::runtime::FunctionDispatcher* dispatcher) {
@@ -199,6 +258,18 @@ void RegisterMissingFunctions(rex::runtime::FunctionDispatcher* dispatcher) {
       {0x82CEBFB0, sub_82CEBFB0},
       {0x82CEBFC8, sub_82CEBFC8},
       {0x82CF2090, sub_82CF2090},
+      {0x8292BAD0, sub_8292BAD0},
+      {0x8306E260, sub_8306E260},
+      {0x83072700, sub_8306E260},
+      {0x83072720, sub_83072720},
+      {0x83072740, sub_8306E260},
+      {0x83072850, sub_8306E260},
+      {0x83072928, sub_8306E260},
+      {0x83086008, sub_83086008},
+      {0x8308CCB0, sub_83086008},
+      {0x830C21A8, sub_830C21A8},
+      {0x830CE688, sub_830CE688},
+      {0x8311AB00, sub_8311AB00},
   };
   int registered = 0;
   for (const auto& f : kFunctions) {
