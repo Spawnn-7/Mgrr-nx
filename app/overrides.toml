@@ -1,10 +1,86 @@
 # Metal Gear Rising-specific analysis corrections for the code generator (TU4).
 
 [functions]
-# Unresolved tail-call targets from TU4 validation (exact counterparts of v1.0 overrides.toml):
+"0x82280F70" = { }  # v10-matched: gap=0x82280F70+0 size=8 refs=300 first_ref=0x82181144
+"0x822F7CE0" = { }  # v10-matched: gap=0x822F7CE0+0 size=168 refs=1 first_ref=0x821EB298
+"0x822F7CF0" = { }  # v10-matched: gap=0x822F7CE0+16 size=168 refs=1 first_ref=0x821EB294
+"0x822F7D00" = { }  # v10-matched: gap=0x822F7CE0+32 size=168 refs=1 first_ref=0x821EB290
+"0x822F7D10" = { }  # v10-matched: gap=0x822F7CE0+48 size=168 refs=1 first_ref=0x821EB28C
+"0x822F7D20" = { }  # v10-matched: gap=0x822F7CE0+64 size=168 refs=1 first_ref=0x821EB288
+"0x822F7D30" = { }  # v10-matched: gap=0x822F7CE0+80 size=168 refs=1 first_ref=0x821EB284
+"0x822F7D40" = { }  # v10-matched: gap=0x822F7CE0+96 size=168 refs=1 first_ref=0x821EB280
+"0x822F7D50" = { }  # v10-matched: gap=0x822F7CE0+112 size=168 refs=1 first_ref=0x821EB27C
+"0x822F7D60" = { }  # v10-matched: gap=0x822F7CE0+128 size=168 refs=1 first_ref=0x821EB274
+"0x822F7D70" = { }  # v10-matched: gap=0x822F7CE0+144 size=168 refs=1 first_ref=0x821EAEB0
+"0x8232FEF8" = { }  # built at 0x8233136C
+"0x8245E830" = { }  # built at 0x8245EA38
+"0x8245E858" = { }  # built at 0x8245EA48
+"0x8245E870" = { }  # built at 0x8245EA50
+"0x8245E888" = { }  # built at 0x8245EA00
+"0x8245E8A0" = { }  # built at 0x8245E9F8
+"0x8245E8B8" = { }  # built at 0x8245E9FC
 "0x82506B1C" = { }  # from 0x82506B4C
+"0x82535A88" = { }  # v10-matched: gap=0x82535A88+0 size=48 refs=1 first_ref=0x820EB984
+"0x8254B7A0" = { }  # v10-matched: gap=0x8254B7A0+0 size=76 refs=1 first_ref=0x820EBEEC
+"0x8255CE58" = { }  # v10-matched: gap=0x8255CE58+0 size=36 refs=1 first_ref=0x820ECE10
+"0x8255F918" = { }  # v10-matched: gap=0x8255F918+0 size=8 refs=1 first_ref=0x820ED030
+"0x8259B3F0" = { }  # v10-matched: gap=0x8259B3F0+0 size=48 refs=3 first_ref=0x820F49D0
+"0x825F1D90" = { }  # v10-matched: gap=0x825F1D90+0 size=16 refs=1 first_ref=0x820F7D2C
+"0x82612DE8" = { }  # v10-matched: gap=0x82612DE8+0 size=20 refs=1 first_ref=0x8210C850
+"0x8261B1F0" = { }  # this-thunk: gap=0x8261B1F0+0 size=8 refs=1 first_ref=0x8210C990
+"0x8261D7B8" = { }  # v10-matched: gap=0x8261D7B8+0 size=16 refs=5 first_ref=0x8210CA5C
+"0x8261D7C0" = { }  # this-thunk: gap=0x8261D7B8+8 size=16 refs=1 first_ref=0x8210CA9C
+"0x8261D7D0" = { }  # this-thunk: gap=0x8261D7D0+0 size=104 refs=5 first_ref=0x8210CA90
+"0x8261D7D8" = { }  # v10-matched: gap=0x8261D7D0+8 size=104 refs=3 first_ref=0x8210CABC
+"0x8261D830" = { }  # this-thunk: gap=0x8261D7D0+96 size=104 refs=3 first_ref=0x8210CA50
+"0x82622960" = { }  # this-thunk: gap=0x82622960+0 size=24 refs=5 first_ref=0x8210CA94
+"0x82622968" = { }  # this-thunk: gap=0x82622960+8 size=24 refs=5 first_ref=0x8210CA60
+"0x82622970" = { }  # this-thunk: gap=0x82622960+16 size=24 refs=1 first_ref=0x8210CE0C
+"0x82622980" = { }  # v10-matched: gap=0x82622980+0 size=288 refs=2 first_ref=0x8210CDF8
+"0x82622988" = { }  # this-thunk: gap=0x82622980+8 size=288 refs=5 first_ref=0x8210CA98
+"0x82622990" = { }  # this-thunk: gap=0x82622980+16 size=288 refs=2 first_ref=0x8210CDF0
+"0x82622998" = { }  # this-thunk: gap=0x82622980+24 size=288 refs=5 first_ref=0x8210CA58
+"0x826229A0" = { }  # this-thunk: gap=0x82622980+32 size=288 refs=5 first_ref=0x8210CA70
+"0x826229A8" = { }  # v10-matched: gap=0x82622980+40 size=288 refs=1 first_ref=0x8210CE2C
+"0x82623D20" = { }  # this-thunk: gap=0x82623D20+0 size=16 refs=5 first_ref=0x8210CA74
+"0x82623D28" = { }  # this-thunk: gap=0x82623D20+8 size=16 refs=1 first_ref=0x8210CE84
+"0x82623D38" = { }  # this-thunk: gap=0x82623D38+0 size=280 refs=5 first_ref=0x8210CA6C
+"0x82623D40" = { }  # this-thunk: gap=0x82623D38+8 size=280 refs=2 first_ref=0x8210CDC0
+"0x82623D48" = { }  # this-thunk: gap=0x82623D38+16 size=280 refs=5 first_ref=0x8210CA68
+"0x82623D50" = { }  # v10-matched: gap=0x82623D38+24 size=280 refs=1 first_ref=0x8210CEA4
+"0x82624510" = { }  # v10-matched: gap=0x82624510+0 size=24 refs=1 first_ref=0x8210CFAC
+"0x82625218" = { }  # this-thunk: gap=0x82625218+0 size=8 refs=1 first_ref=0x8210CF44
+"0x82625F50" = { }  # this-thunk: gap=0x82625F50+0 size=8 refs=1 first_ref=0x8210D008
+"0x82628E58" = { }  # v10-matched: gap=0x82628E58+0 size=44 refs=1 first_ref=0x8210D1E4
+"0x826290E8" = { }  # this-thunk: gap=0x826290E8+0 size=8 refs=1 first_ref=0x8210D1A4
+"0x82636820" = { }  # this-thunk: gap=0x82636820+0 size=8 refs=3 first_ref=0x82111004
+"0x82636D38" = { }  # v10-matched: gap=0x82636D38+0 size=8 refs=2 first_ref=0x82110FE8
+"0x82636D48" = { }  # v10-matched: gap=0x82636D48+0 size=8 refs=1 first_ref=0x8211105C
+"0x82638620" = { }  # this-thunk: gap=0x82638620+0 size=8 refs=1 first_ref=0x821110FC
+"0x82638630" = { }  # this-thunk: gap=0x82638630+0 size=8 refs=2 first_ref=0x82111100
 "0x826873F0" = { }  # from 0x82685244
 "0x82687408" = { }  # from 0x8268524C
 "0x82687420" = { }  # from 0x82685254
 "0x82687438" = { }  # from 0x8268525C
 "0x82687450" = { }  # from 0x82685264
+"0x827617C0" = { }  # built at 0x8275FB20 0x8275FE84 0x827618F8
+"0x827818F0" = { }  # built at 0x82781950
+"0x828A5A70" = { }  # v10-matched: gap=0x828A5A70+0 size=8 refs=1 first_ref=0x838A5EDC
+"0x828A6CB8" = { }  # v10-matched: gap=0x828A6CB8+0 size=8 refs=1 first_ref=0x821E8FD4
+"0x828CA428" = { }  # built at 0x828CCA00
+"0x828D6F90" = { }  # v10-matched: gap=0x828D6F90+0 size=40 refs=1 first_ref=0x821E2DDC
+"0x8290D668" = { }  # v10-matched: gap=0x8290D668+0 size=8 refs=1 first_ref=0x838A7318
+"0x8291BC70" = { }  # v10-matched: gap=0x8291BC70+0 size=48 refs=22 first_ref=0x8217B04C
+"0x8291BC80" = { }  # v10-matched: gap=0x8291BC70+16 size=48 refs=22 first_ref=0x8217B048
+"0x829240B0" = { }  # v10-matched: gap=0x829240B0+0 size=104 refs=1 first_ref=0x821E0968
+"0x829240F0" = { }  # v10-matched: gap=0x829240B0+64 size=104 refs=1 first_ref=0x821E0920
+"0x82924158" = { }  # v10-matched: gap=0x82924158+0 size=52 refs=1 first_ref=0x821E08F8
+"0x82924200" = { }  # v10-matched: gap=0x82924200+0 size=8 refs=1 first_ref=0x821E08D0
+"0x82925088" = { }  # v10-matched: gap=0x82925088+0 size=64 refs=1 first_ref=0x821E08A0
+"0x82BBBFB0" = { }  # v10-matched: gap=0x82BBBFB0+0 size=8 refs=76 first_ref=0x821810BC
+"0x82BBEA90" = { }  # v10-matched: gap=0x82BBEA90+0 size=28 refs=106 first_ref=0x821832E4
+"0x82BBFA30" = { }  # v10-matched: gap=0x82BBFA30+0 size=64 refs=21 first_ref=0x821970D0
+"0x82BBFA50" = { }  # v10-matched: gap=0x82BBFA30+32 size=64 refs=73 first_ref=0x82180F90
+"0x82BDED60" = { }  # v10-matched: gap=0x82BDED60+0 size=8 refs=1 first_ref=0x82194750
+"0x82D12E78" = { }  # v10-matched: gap=0x82D12E78+0 size=64 refs=1 first_ref=0x8218AEB0
+"0x82D12E98" = { }  # v10-matched: gap=0x82D12E78+32 size=64 refs=1 first_ref=0x8218AEEC

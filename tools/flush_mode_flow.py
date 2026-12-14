@@ -351,8 +351,7 @@ def main():
     defined = set()
     already = 0
     for f in files:
-        originals[f] = open(os.path.join(a.gen, f), encoding='utf-8').read()
-        text = originals[f]
+        text = open(os.path.join(a.gen, f), encoding='utf-8').read()
         if a.redo:
             text = text.replace(KNOWN_ON, ENABLE).replace(KNOWN_OFF, DISABLE)
         lines = text.split('\n')
@@ -494,8 +493,11 @@ def main():
             lines[first + k] = line[:len(line) - len(line.lstrip())] + macro
     written = 0
     for f in files:
-        new = '\n'.join(texts[f])
-        if new != originals[f]:
+        lines = texts.pop(f)
+        if f not in touched and not a.redo:
+            continue
+        new = '\n'.join(lines)
+        if new != open(os.path.join(a.gen, f), encoding='utf-8').read():
             written += 1
             if not a.check:
                 open(os.path.join(a.gen, f), 'w', encoding='utf-8', newline='\n').write(new)
