@@ -91,7 +91,7 @@ constexpr u32 kRingDataSize = 1u << 20;
 
 // CDevice-private state Direct3D_CreateDevice (0x8264DF28) sets up, as byte
 // offsets into the device allocation. sa2-nx (2026-10-20): SA2's (d3d.h),
-// read from its Direct3D_CreateDevice sub_826B2418, sub_8255C808, sub_8255C878
+// read from its Direct3D_CreateDevice sub_826CF298, sub_8255C808, sub_8255C878
 // and the hardware path sub_8255CDA0; N&B's in brackets.
 // Byte whose 0x80 bit marks a device without GPU hardware (its device-type-2
 // path sets it); D3D's code skips hardware work for it.
@@ -105,7 +105,7 @@ constexpr u8 kDeviceFlagImmediateFences = 0x02;
 // Pointer to the completed-fence word IsFencePending / BlockOnFence read.
 constexpr u32 kDeviceOffsetFenceCompletion = 11024;  // [10896]
 // Nonzero while a KickOff is in progress (BlockOnFence does not kick then).
-// sa2-nx: the word SA2's CDevice::BlockOnFence (sub_826B42A8) tests [13232].
+// sa2-nx: the word SA2's CDevice::BlockOnFence (sub_826D1128) tests [13232].
 constexpr u32 kDeviceOffsetInKickOff = 13600;
 // Side buffer (0x12C0 bytes) every device gets.
 constexpr u32 kDeviceOffsetSideBuffer = 17136;  // [16728]
@@ -949,7 +949,7 @@ void D3DDevice_Swap_hook(u32 device_va, u32 front_buffer, u32 /*parameters*/) {
     // The front buffer is the texture the game resolved the frame into.
     Video::NotePresentingSwap(swap_ordinal);  // banjo-nx (2026-10-20): the probe's "input -> GPU done"
     Video::Present(image.texture ? &image : nullptr);
-    // MGR's engine polls sub_826B2FC0: submitted (+16968) - displayed (+16976).
+    // MGR's engine polls sub_826CFE40: submitted (+16968) - displayed (+16976).
     // The Xbox vblank handler advanced the latter. With no GPU interrupt, publish
     // completion here, after this frame has consumed its buffers and presented.
     if (completed_swap) {
@@ -1300,22 +1300,22 @@ void SetFence(u32 device_va) {
 //   - Creation: SA2's own Direct3D_CreateDevice builds a device without hardware (its type-2 path: the device block,
 //     XenonGpu_Initialize and InitializeApiState, natively in N&B's hook), then the title device gets what the
 //     hardware path (sub_8255CDA0) gives it apart from the GPU: critical sections, VdGlobalDevice, a fence word, the
-//     timer frequency, and SA2's own InitializePresentationParameters (sub_826C0C48: the automatic back buffer and
+//     timer frequency, and SA2's own InitializePresentationParameters (sub_826DDAC8: the automatic back buffer and
 //     SA2's automatic front buffer, a texture the Present resolves into) and InitializeApiState again, the hardware
 //     path's order.
 //   - The state setters, Clear's and Resolve's device work and the Present stay SA2's code: they write the device's
 //     shadows, which the draws read, and their packets go into the ring sink. Clear and Resolve queue the host work
 //     first (sa2_renut_hooks.cpp).
-//   - SA2's ring segment allocator (sub_826B45A8) rewinds the sink like the others.
+//   - SA2's ring segment allocator (sub_826D1428) rewinds the sink like the others.
 
-REX_EXTERN(__imp__sub_826B2418);  // Direct3D_CreateDevice, the original
-REX_EXTERN(__imp__sub_826C0C48);  // D3D::InitializePresentationParameters (CDevice*, D3DPRESENT_PARAMETERS*)
-REX_EXTERN(__imp__sub_826C0278);  // D3D::InitializeApiState (CDevice*)
+REX_EXTERN(__imp__sub_826CF298);  // Direct3D_CreateDevice, the original
+REX_EXTERN(__imp__sub_826DDAC8);  // D3D::InitializePresentationParameters (CDevice*, D3DPRESENT_PARAMETERS*)
+REX_EXTERN(__imp__sub_826DD0F8);  // D3D::InitializeApiState (CDevice*)
 
 namespace {
 
 // HRESULT Direct3D_CreateDevice(UINT Adapter, D3DDEVTYPE DeviceType, void*, DWORD BehaviorFlags,
-//     D3DPRESENT_PARAMETERS*, IDirect3DDevice9 **ppReturnedDeviceInterface) [sub_826B2418; N&B 0x8264DF28]
+//     D3DPRESENT_PARAMETERS*, IDirect3DDevice9 **ppReturnedDeviceInterface) [sub_826CF298; N&B 0x8264DF28]
 void Sa2CreateDevice(PPCContext &ctx, uint8_t *base) {
   // Hook addresses and layouts are specific to the user's MGR executable.
   // Refuse a different binary before substituting any device/GPU behavior.
@@ -1361,7 +1361,7 @@ void Sa2CreateDevice(PPCContext &ctx, uint8_t *base) {
 
   // SA2's own no-hardware device.
   ctx.r4.u64 = kDeviceTypeNoHardware;
-  __imp__sub_826B2418(ctx, base);
+  __imp__sub_826CF298(ctx, base);
   if (ctx.r3.u32 != 0)
     return;
   const u32 device_va = LoadGuestU32(out_va);
@@ -1395,7 +1395,7 @@ void Sa2CreateDevice(PPCContext &ctx, uint8_t *base) {
     if (present_parameters) {
       ctx.r3.u64 = device_va;
       ctx.r4.u64 = present_parameters;
-      __imp__sub_826C0C48(ctx, base);
+      __imp__sub_826DDAC8(ctx, base);
       if (!ctx.r3.u32) {
         RGPU_ERROR("Direct3D_CreateDevice: InitializePresentationParameters failed");
         ctx.r3.u64 = kE_OUTOFMEMORY;
@@ -1403,7 +1403,7 @@ void Sa2CreateDevice(PPCContext &ctx, uint8_t *base) {
       }
     }
     ctx.r3.u64 = device_va;
-    __imp__sub_826C0278(ctx, base);
+    __imp__sub_826DD0F8(ctx, base);
     native::RewindRing(d);
     // From here the title device's fences complete on the render thread (KickFence).
     bytes[kDeviceOffsetFlags2] &= u8(~kDeviceFlagImmediateFences);
@@ -1413,7 +1413,7 @@ void Sa2CreateDevice(PPCContext &ctx, uint8_t *base) {
   ctx.r3.u64 = 0;  // S_OK
 }
 
-// SA2's ring segment allocator (sub_826B45A8 (CDevice*, DWORD Dwords): KickOffSegment, BeginRingBig and Swap call it
+// SA2's ring segment allocator (sub_826D1428 (CDevice*, DWORD Dwords): KickOffSegment, BeginRingBig and Swap call it
 // for a new segment): the sink again. Non-zero: the callers retry the ring, which has the room.
 u32 Sa2NewSegment_hook(u32 device_va, u32 /*dwords*/) {
   native::Device d = native::DeviceAt(device_va);
@@ -1424,7 +1424,7 @@ u32 Sa2NewSegment_hook(u32 device_va, u32 /*dwords*/) {
   return d.W(native::off::Ring) + 4;
 }
 
-// D3D::SynchronizeToPresentationInterval(CDevice*, BOOL) [sub_826B3050; N&B 0x8228A748]: its packets (the swap
+// D3D::SynchronizeToPresentationInterval(CDevice*, BOOL) [sub_826CFED0; N&B 0x8228A748]: its packets (the swap
 // callback and the waits) are the GPU's; the swap is pending.
 void Sa2SynchronizeToPresentationInterval_hook(u32 device_va, u32 /*immediate*/) {
   native::Device d = native::DeviceAt(device_va);
@@ -1434,19 +1434,19 @@ void Sa2SynchronizeToPresentationInterval_hook(u32 device_va, u32 /*immediate*/)
 
 }  // namespace
 
-BANJO_RENUT_HOOK_RAW(sub_826B2418) {  // Direct3D_CreateDevice [0x8264DF28]
+BANJO_RENUT_HOOK_RAW(sub_826CF298) {  // Direct3D_CreateDevice [0x8264DF28]
   Sa2CreateDevice(ctx, base);
 }
-BANJO_RENUT_HOOK(sub_826B59B0, D3DDevice_InsertCallback_hook);  // D3DDevice_InsertCallback [0x821FB688]
-BANJO_RENUT_HOOK(sub_826B3050, Sa2SynchronizeToPresentationInterval_hook);  // D3D_SynchronizeToPresentationInterval [0x8228A748]
-BANJO_RENUT_HOOK(sub_826B5688, KickOff_hook);  // D3D_CDevice_KickOff [0x82210AB0]
-BANJO_RENUT_HOOK(sub_826B5348, KickOffSegment_hook);  // D3D_CDevice_KickOffSegment [0x822106C8]
-BANJO_RENUT_HOOK(sub_826B58C0, BeginRingBig_hook);  // D3D_CDevice_BeginRingBig [0x821F7C18]
-BANJO_RENUT_HOOK(sub_826B4078, RingBufferDeviceAllocate_hook);  // D3D_RingBufferDeviceAllocate [0x8222D3E0]
-BANJO_RENUT_HOOK(sub_826B44C0, AllocateInlineData_hook);  // D3D_CDevice_AllocateInlineData [0x8222D240]
-BANJO_RENUT_HOOK(sub_826B45A8, Sa2NewSegment_hook);  // SA2's ring segment allocator
-BANJO_RENUT_HOOK(sub_826B5A08, D3DDevice_SetRingBufferParameters_hook);  // D3DDevice_SetRingBufferParameters [0x82657508]
-BANJO_RENUT_HOOK_SHARED(sub_826B3510, D3DDevice_Swap_hook);  // D3DDevice_Swap [0x82287590]
-BANJO_RENUT_HOOK(sub_826B42A8, BlockOnFence_hook);  // D3D_CDevice_BlockOnFence [0x8228F558]
-BANJO_RENUT_HOOK(sub_826B1C88, CBlocker_Check_hook);  // D3D_CBlocker_Check [0x8264DCD0]
-BANJO_RENUT_HOOK(sub_826B57C8, IsFencePending_hook);  // D3DDevice_IsFencePending [0x8228F650]
+BANJO_RENUT_HOOK(sub_826D2830, D3DDevice_InsertCallback_hook);  // D3DDevice_InsertCallback [0x821FB688]
+BANJO_RENUT_HOOK(sub_826CFED0, Sa2SynchronizeToPresentationInterval_hook);  // D3D_SynchronizeToPresentationInterval [0x8228A748]
+BANJO_RENUT_HOOK(sub_826D2508, KickOff_hook);  // D3D_CDevice_KickOff [0x82210AB0]
+BANJO_RENUT_HOOK(sub_826D21C8, KickOffSegment_hook);  // D3D_CDevice_KickOffSegment [0x822106C8]
+BANJO_RENUT_HOOK(sub_826D2740, BeginRingBig_hook);  // D3D_CDevice_BeginRingBig [0x821F7C18]
+BANJO_RENUT_HOOK(sub_826D0EF8, RingBufferDeviceAllocate_hook);  // D3D_RingBufferDeviceAllocate [0x8222D3E0]
+BANJO_RENUT_HOOK(sub_826D1340, AllocateInlineData_hook);  // D3D_CDevice_AllocateInlineData [0x8222D240]
+BANJO_RENUT_HOOK(sub_826D1428, Sa2NewSegment_hook);  // SA2's ring segment allocator
+BANJO_RENUT_HOOK(sub_826D2888, D3DDevice_SetRingBufferParameters_hook);  // D3DDevice_SetRingBufferParameters [0x82657508]
+BANJO_RENUT_HOOK_SHARED(sub_826D0390, D3DDevice_Swap_hook);  // D3DDevice_Swap [0x82287590]
+BANJO_RENUT_HOOK(sub_826D1128, BlockOnFence_hook);  // D3D_CDevice_BlockOnFence [0x8228F558]
+BANJO_RENUT_HOOK(sub_826CEB08, CBlocker_Check_hook);  // D3D_CBlocker_Check [0x8264DCD0]
+BANJO_RENUT_HOOK(sub_826D2648, IsFencePending_hook);  // D3DDevice_IsFencePending [0x8228F650]

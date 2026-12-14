@@ -38,14 +38,19 @@ def repair(text, image):
         def conditional(m):
             nonlocal changes
             origin, target = int(m[1],16), int(m[2],16)
-            if origin not in (0x82EEF464, 0x82EEF468, 0x82EEF540) or target not in labels:
-                raise ValueError(f'Unverified conditional {origin:08X}')
             insn = word(image, origin)
             disp = insn & 0xFFFC
             if disp & 0x8000: disp -= 0x10000
             actual = (disp if insn & 2 else origin + disp) & 0xFFFFFFFF
             if insn >> 26 != 16 or insn & 1 or actual != target:
                 raise ValueError('Conditional does not match PPC image')
+            if origin in (0x82CFB9A4, 0x82CFB9B4) and target == 0x82CFB990:
+                if word(image, target) != 0x38600001 or word(image, target + 4) != 0x4E800020:
+                    raise ValueError('Target 0x82CFB990 does not match li r3,1; blr')
+                changes += 1
+                return '{ ctx.r3.s64 = 1; return; }'
+            if origin not in (0x82EEF464, 0x82EEF468, 0x82EEF540) or target not in labels:
+                raise ValueError(f'Unverified conditional {origin:08X}')
             changes += 1
             return f'goto loc_{target:08X};'
         body = JUMP.sub(jump, body)
