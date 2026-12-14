@@ -196,9 +196,16 @@ Entry* StfsContainerDevice::ResolvePath(const std::string_view path) {
   // be in the form:
   // some\PATH.foo
   auto* entry = root_entry_->ResolvePath(path);
-  static std::atomic<uint32_t> logged{0};
-  if (logged.fetch_add(1, std::memory_order_relaxed) < 64) {
-    REXFS_INFO("[stfs] {} ResolvePath('{}') -> {}", name_, path, entry ? "FOUND" : "NOT FOUND");
+  static std::atomic<uint32_t> logged_found{0};
+  static std::atomic<uint32_t> logged_missing{0};
+  if (entry) {
+    if (logged_found.fetch_add(1, std::memory_order_relaxed) < 256) {
+      REXFS_INFO("[stfs] {} ResolvePath('{}') -> FOUND", name_, path);
+    }
+  } else {
+    if (logged_missing.fetch_add(1, std::memory_order_relaxed) < 256) {
+      REXFS_WARN("[stfs] {} ResolvePath('{}') -> NOT FOUND", name_, path);
+    }
   }
   return entry;
 }

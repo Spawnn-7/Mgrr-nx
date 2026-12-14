@@ -1,4 +1,4 @@
-// Native leaf for MGR sub_825B4070 (recursive float filter). Included by mgr_me_hooks.cpp.
+// Native leaf for MGR TU4 sub_825D10A8 (recursive float filter, v1.0 sub_825B4070). Included by mgr_me_hooks.cpp.
 // Arithmetic order, float rounding boundaries, four-sample load/store order and
 // final PPC register images follow sa2_recomp.231.cpp exactly. In particular,
 // fmadds remains double std::fma followed by float; replacing it by fmaf changes
@@ -229,12 +229,12 @@ loc_825B4198:
 #ifndef MGR_WWISE_DSP_TEST
 REXCVAR_DEFINE_BOOL(mgr_wwise_native_dsp, true, "MGR",
                     "Native bounded Wwise recursive filter; unsupported inputs or false use the original guest leaf");
-REX_EXTERN(__imp__sub_825B4070);
-REX_HOOK_RAW(sub_825B4070) {
+REX_EXTERN(__imp__sub_825D10A8);
+REX_HOOK_RAW(sub_825D10A8) {
   if (REXCVAR_GET(mgr_wwise_native_dsp) && mgr::wwise::CanFilter(ctx, base)) {
     mgr::wwise::Filter(ctx, base);
     return;
   }
-  __imp__sub_825B4070(ctx, base);
+  __imp__sub_825D10A8(ctx, base);
 }
 #endif
