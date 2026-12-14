@@ -279,7 +279,7 @@ if(REXGLUE_PLATFORM_SWITCH)
     set_property(SOURCE "${CMAKE_CURRENT_SOURCE_DIR}/generated/default/sa2_register.cpp"
         APPEND PROPERTY COMPILE_OPTIONS -O0)
     set_source_files_properties(generated/default/sa2_register.cpp PROPERTIES SKIP_PRECOMPILE_HEADERS ON)
-    rexglue_switch_add_nro(sa2 NAME "Mgrr-nx" AUTHOR "Mgrr-nx" VERSION "0.9"
+    rexglue_switch_add_nro(sa2 NAME "Mgrr-nx" AUTHOR "Mgrr-nx" VERSION "1.0"
         ICON "${CMAKE_CURRENT_SOURCE_DIR}/icon_mgr.jpg")
 endif()
 
